@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Surpresa para Você ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300&display=swap');
+
+        :root {
+            --bg-color: #0f0505;
+            --rose-red: #d40000;
+            --rose-dark: #8b0000;
+            --text-color: #fff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .message-box {
+            text-align: center;
+            color: var(--text-color);
+            z-index: 10;
+            pointer-events: none;
+            padding: 20px;
+            animation: fadeIn 3s ease-in-out forwards;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            color: #ffb7c5;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 183, 197, 0.4);
+        }
+
+        p {
+            font-size: clamp(1rem, 4vw, 1.4rem);
+            line-height: 1.6;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Estilização da Rosa SVG */
+        .rose-container {
+            position: absolute;
+            bottom: -50px;
+            width: 300px;
+            height: 450px;
+            animation: growUp 2.5s ease-out forwards;
+        }
+
+        @keyframes growUp {
+            0% { transform: translateY(500px) scale(0.5); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pétalas caindo */
+        .petal {
+            position: absolute;
+            background-color: var(--rose-red);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        #click-hint {
+            position: absolute;
+            bottom: 30px;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div class="message-box">
+            <h1>Para você ✨</h1>
+            <p>Sei que seu dia está sendo puxado,<br>então fiz isso para você se lembrar do quanto é especial.</p>
+        </div>
+
+        <div id="roses-garden"></div>
+
+        <!-- Template da Rosa -->
+        <template id="rose-template">
+            <div class="rose-container">
+                <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50,150 Q45,100 50,50" stroke="#1a3311" stroke-width="2" fill="none" />
+                    <path d="M50,120 Q30,110 20,120 Q30,130 50,120" fill="#2d5a27" />
+                    <path d="M50,100 Q70,90 80,100 Q70,110 50,100" fill="#2d5a27" />
+                    <g transform="translate(50, 50)">
+                        <ellipse cx="0" cy="-5" rx="15" ry="10" fill="#8b0000" transform="rotate(0)" />
+                        <ellipse cx="0" cy="-5" rx="15" ry="10" fill="#a00000" transform="rotate(72)" />
+                        <ellipse cx="0" cy="-5" rx="15" ry="10" fill="#b50000" transform="rotate(144)" />
+                        <ellipse cx="0" cy="-5" rx="15" ry="10" fill="#ca0000" transform="rotate(216)" />
+                        <ellipse cx="0" cy="-5" rx="15" ry="10" fill="#d40000" transform="rotate(288)" />
+                        <ellipse cx="0" cy="-3" rx="10" ry="7" fill="#e60000" transform="rotate(36)" />
+                        <ellipse cx="0" cy="-3" rx="10" ry="7" fill="#ff0000" transform="rotate(108)" />
+                        <ellipse cx="0" cy="-3" rx="10" ry="7" fill="#ff1a1a" transform="rotate(180)" />
+                        <ellipse cx="0" cy="-3" rx="10" ry="7" fill="#ff3333" transform="rotate(252)" />
+                        <ellipse cx="0" cy="-3" rx="10" ry="7" fill="#ff4d4d" transform="rotate(324)" />
+                        <circle cx="0" cy="0" r="5" fill="#8b0000" />
+                        <path d="M-3,-2 Q0,-8 3,-2" fill="#5c0000" />
+                    </g>
+                </svg>
+            </div>
+        </template>
+
+        <div id="click-hint">Toque para espalhar amor</div>
+    </div>
+
+    <script>
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            const size = Math.random() * 15 + 10;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            const colors = ['#d40000', '#8b0000', '#ff1a1a', '#ff4d4d'];
+            petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(petal);
+            
+            setTimeout(() => {
+                petal.remove();
+            }, 7000);
+        }
+
+        // Criar pétalas continuamente
+        setInterval(createPetal, 300);
+
+        // Gerar Jardim de Rosas
+        const garden = document.getElementById('roses-garden');
+        const template = document.getElementById('rose-template');
+        const numRoses = window.innerWidth < 768 ? 5 : 9;
+
+        for (let i = 0; i < numRoses; i++) {
+            const clone = template.content.cloneNode(true);
+            const rose = clone.querySelector('.rose-container');
+            
+            // Posicionamento variado
+            const spacing = 100 / (numRoses + 1);
+            rose.style.left = (spacing * (i + 1)) - 15 + '%';
+            rose.style.bottom = (Math.random() * 10 - 5) + 'px';
+            
+            // Escala e atraso variados
+            const scale = 0.6 + Math.random() * 0.5;
+            rose.style.transform = `scale(${scale})`;
+            rose.style.animationDelay = (i * 0.3) + 's';
+            
+            // Z-index aleatório para profundidade
+            rose.style.zIndex = Math.floor(Math.random() * 5);
+            
+            garden.appendChild(rose);
+        }
+
+        // Interatividade: Criar várias pétalas ao clicar
+        document.addEventListener('click', (e) => {
+            for(let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.classList.add('petal');
+                    petal.style.left = e.clientX + (Math.random() * 100 - 50) + 'px';
+                    petal.style.top = e.clientY + (Math.random() * 100 - 50) + 'px';
+                    petal.style.width = '15px';
+                    petal.style.height = '15px';
+                    petal.style.animationDuration = '3s';
+                    document.body.appendChild(petal);
+                    setTimeout(() => petal.remove(), 3000);
+                }, i * 50);
+            }
+        });
+    </script>
+</body>
+</html>
